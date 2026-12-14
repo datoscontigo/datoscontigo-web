@@ -48,8 +48,9 @@ export async function getDestination(slug: string): Promise<Destination | null> 
     .maybeSingle();
 
   if (error) {
+    // Si Supabase no responde (p. ej. proyecto pausado), usa el catálogo de respaldo
     console.error("[supabase] destination:", error.message);
-    return null;
+    return fallbackDestinations.find((x) => x.slug === slug) ?? null;
   }
   return data as (Destination & { plans: Plan[] }) | null;
 }
