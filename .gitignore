@@ -1,8 +1,8 @@
-/node_modules
-/.next/
-/out/
-/build
-.env*.local
+node_modules
+.next
+out
+.env
+.env.local
 .vercel
-.DS_Store
-npm-debug.log*
+*.tsbuildinfo
+next-env.d.ts
