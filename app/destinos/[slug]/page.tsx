@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { flag, formatUSD, getDestination } from "@/lib/data";
+import { formatUSD, getDestination } from "@/lib/data";
+import { Flag } from "@/components/Flag";
 
 export const revalidate = 3600;
 
@@ -30,7 +31,7 @@ export default async function DestinoPage({ params }: Props) {
           // eslint-disable-next-line @next/next/no-img-element
           <img src={d.image_url} alt={d.name} className="dest-header-img" />
         ) : (
-          <span className="dest-header-flag" aria-hidden="true">{flag(d.iso2)}</span>
+          <span className="dest-header-flag"><Flag iso2={d.iso2} size={110} /></span>
         )}
         <div>
           <p className="eyebrow">{d.region}</p>

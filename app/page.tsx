@@ -25,7 +25,7 @@ export default async function Home() {
       <section className="container section">
         <div className="section-head">
           <h2>Destinos populares</h2>
-          <Link href="/destinos" className="link-arrow">
+          <Link href="/destinos" className="link-arrow desk-only">
             Ver todos los destinos <span aria-hidden="true">→</span>
           </Link>
         </div>
@@ -34,6 +34,9 @@ export default async function Home() {
             <DestinationCard key={d.slug} d={d} />
           ))}
         </div>
+        <Link href="/destinos" className="btn-coral mob-only">
+          Ver todos los destinos
+        </Link>
       </section>
 
       <HowItWorks />

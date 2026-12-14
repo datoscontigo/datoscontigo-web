@@ -54,13 +54,6 @@ export async function getDestination(slug: string): Promise<Destination | null> 
   return data as (Destination & { plans: Plan[] }) | null;
 }
 
-export function flag(iso2: string | null): string {
-  if (!iso2) return "🌍";
-  return iso2
-    .toUpperCase()
-    .replace(/./g, (c) => String.fromCodePoint(127397 + c.charCodeAt(0)));
-}
-
 export function formatUSD(n: number | null | undefined): string {
   if (n == null) return "";
   return new Intl.NumberFormat("es-US", { style: "currency", currency: "USD" }).format(n);

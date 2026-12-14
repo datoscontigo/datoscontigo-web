@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import { Outfit, Nunito_Sans } from "next/font/google";
+import { Montserrat } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import "./globals.css";
 
-const display = Outfit({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-display" });
-const body = Nunito_Sans({ subsets: ["latin"], weight: ["400", "600", "700"], variable: "--font-body" });
+// Tipografía de marca (paleta B): Montserrat en títulos, logotipo y cuerpo
+const montserrat = Montserrat({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-display" });
+
+export const viewport = { themeColor: "#094F52" };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://datoscontigo.com"),
@@ -24,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${display.variable} ${body.variable}`}>
+    <html lang="es" className={montserrat.variable}>
       <body>
         <Header />
         <main>{children}</main>
