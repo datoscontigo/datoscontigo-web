@@ -12,6 +12,8 @@ npm run dev                  # http://localhost:3000
 
 ## Supabase
 
+Proyecto en producción: `esims` (ref `ujnuhzyrwzlteqquiwdg`, us-east-2). Migración aplicada el 2026-12-14: `supabase/migrations/20261214064900_init_destinations_plans.sql` + `supabase/seed.sql`. En el plan gratuito Supabase pausa el proyecto tras ~7 días sin actividad; si pasa, el sitio sigue funcionando con los datos de respaldo.
+
 1. Crea el proyecto en supabase.com.
 2. SQL Editor: ejecuta `supabase/schema.sql` (tablas `destinations` y `plans`, vista `destinations_with_price`, RLS y datos de ejemplo).
 3. Project Settings > API: copia URL y anon key a `.env.local` y a Vercel.
