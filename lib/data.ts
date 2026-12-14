@@ -16,7 +16,7 @@ export async function getDestinations(query?: string): Promise<Destination[]> {
   if (supabase) {
     const { data, error } = await supabase
       .from("destinations_with_price")
-      .select("slug,name,region,iso2,image_url,is_popular,sort_order,min_price_usd")
+      .select("slug,name,name_pt,name_en,region,iso2,image_url,is_popular,sort_order,min_price_usd")
       .order("sort_order", { ascending: true });
     if (error) console.error("[supabase] destinations:", error.message);
     else list = (data ?? []) as Destination[];
@@ -24,7 +24,9 @@ export async function getDestinations(query?: string): Promise<Destination[]> {
 
   if (!query) return list;
   const q = normalize(query);
-  return list.filter((x) => normalize(x.name).includes(q) || normalize(x.region).includes(q));
+  return list.filter((x) =>
+    [x.name, x.name_pt, x.name_en, x.region].some((v) => v && normalize(v).includes(q))
+  );
 }
 
 export async function getPopularDestinations(limit = 3): Promise<Destination[]> {
@@ -38,7 +40,7 @@ export async function getDestination(slug: string): Promise<Destination | null> 
   const { data, error } = await supabase
     .from("destinations")
     .select(
-      "slug,name,region,iso2,image_url,is_popular,sort_order,plans(id,name,data_gb,validity_days,price_usd,sort_order)"
+      "slug,name,name_pt,name_en,region,iso2,image_url,is_popular,sort_order,plans(id,name,data_gb,validity_days,price_usd,fair_use,hotspot,sort_order)"
     )
     .eq("slug", slug)
     .eq("plans.active", true)

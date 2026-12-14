@@ -35,7 +35,7 @@ export default async function DestinoPage({ params }: Props) {
         <div>
           <p className="eyebrow">{d.region}</p>
           <h1 className="page-title">eSIM para {d.name}</h1>
-          <p className="muted">Instálala antes de salir y actívala al llegar. Conservas tu línea de WhatsApp.</p>
+          <p className="muted">Instálala antes de salir; los datos se activan al primer uso en destino. Conservas tu línea de WhatsApp.</p>
         </div>
       </div>
 
@@ -44,7 +44,8 @@ export default async function DestinoPage({ params }: Props) {
           <article key={p.id} className="plan">
             <h2 className="plan-name">{p.name}</h2>
             <p className="plan-data">{p.data_gb == null ? "Ilimitado" : `${p.data_gb} GB`}</p>
-            <p className="plan-days">{p.validity_days} días</p>
+            <p className="plan-days">{p.validity_days} días{p.hotspot ? " · Hotspot incluido" : ""}</p>
+            {p.fair_use && <p className="plan-fair">{p.fair_use}</p>}
             <p className="plan-price">{formatUSD(p.price_usd)}</p>
             <button className="btn-primary" type="button" disabled title="Pago en línea próximamente">
               Comprar

@@ -29,11 +29,13 @@ Reglas de seguridad: el público solo lee destinos y planes activos. `cost_usd` 
 
 - `app/` páginas: inicio, `/destinos` (búsqueda `?q=`), `/destinos/[slug]` (planes), `/compatibilidad`, `/mi-esim`
 - `components/` header, logo SVG, buscador, tarjetas, "Cómo funciona"
-- `lib/data.ts` lectura de Supabase con respaldo a `lib/fallback.ts`
+- `lib/data.ts` lectura de Supabase con respaldo a `lib/fallback.ts` (22 destinos, 7 planes incl. 2 ilimitados)
+- `lib/i18n.ts` textos es/pt/en heredados del prototipo de abril, listos para rutas `/pt` y `/en`
 - `public/img/` fotos recortadas de la propuesta visual (baja resolución, reemplazar por fotos con licencia en alta)
 
 ## Pendiente (fase 2)
 
 - Pago en línea (Stripe) y emisión de la eSIM vía API del proveedor mayorista (Airalo Partner, eSIM Access, etc.)
 - Mi eSIM: login con Supabase Auth, QR de instalación, consumo y recargas
-- Precios reales por destino (hoy son ilustrativos)
+- Precios reales por destino (hoy: tarifa base del prototipo x factor por país, ilustrativos)
+- Sitio en portugués e inglés usando `lib/i18n.ts` y las columnas `name_pt` / `name_en`

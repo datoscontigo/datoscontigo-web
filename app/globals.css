@@ -177,3 +177,16 @@ img { max-width: 100%; display: block; }
   .dest-header { flex-direction: column; align-items: flex-start; }
   .compat-row { grid-template-columns: 1fr; gap: 4px; }
 }
+
+/* Uso justo y FAQ */
+.plan-fair { margin: 2px 0 0; font-size: 0.9rem; color: var(--muted); line-height: 1.4; }
+.faq { padding: 8px 0 64px; scroll-margin-top: 100px; }
+.faq-title { font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 700; letter-spacing: -0.025em; color: var(--teal); margin: 0 0 20px; }
+.faq-list { border-top: 1.5px solid var(--line); }
+.faq details { border-bottom: 1.5px solid var(--line); padding: 18px 4px; }
+.faq summary { cursor: pointer; font-family: var(--font-display), system-ui, sans-serif; font-weight: 600; font-size: 1.2rem; color: var(--teal); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--coral); font-size: 1.5rem; line-height: 1; }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { margin: 12px 0 0; line-height: 1.6; max-width: 70ch; }
+.plan .btn-primary { margin-top: auto; }

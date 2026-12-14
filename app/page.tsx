@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SearchBox } from "@/components/SearchBox";
 import { DestinationCard } from "@/components/DestinationCard";
 import { HowItWorks } from "@/components/HowItWorks";
+import { Faq } from "@/components/Faq";
 import { getPopularDestinations } from "@/lib/data";
 
 export const revalidate = 3600;
@@ -36,6 +37,7 @@ export default async function Home() {
       </section>
 
       <HowItWorks />
+      <Faq />
     </>
   );
 }

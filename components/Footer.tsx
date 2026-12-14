@@ -11,7 +11,9 @@ export function Footer() {
           <Link href="/compatibilidad">Compatibilidad</Link>
           <Link href="/mi-esim">Mi eSIM</Link>
         </nav>
-        <p className="muted">© {new Date().getFullYear()} DatosContigo. Datos móviles contigo donde vayas.</p>
+        <p className="muted">
+          © {new Date().getFullYear()} DatosContigo, marca comercial de AseguraPro LLC. Servicio de conectividad digital.
+        </p>
       </div>
     </footer>
   );
